@@ -49,11 +49,9 @@ public class ElevatorIOTalonFX extends ElevatorIO {
   final VoltageOut elevatorOpenLoop = new VoltageOut(0.0);
 
   TalonFX elevatorMotor1 =
-      new TalonFX(
-          ElevatorConstants.ELEVATOR_MOTOR_ID1, TunerConstants.DrivetrainConstants.CANBusName);
+      new TalonFX(ElevatorConstants.ELEVATOR_MOTOR_ID1, TunerConstants.kCANBus);
   TalonFX elevatorMotor2 =
-      new TalonFX(
-          ElevatorConstants.ELEVATOR_MOTOR_ID2, TunerConstants.DrivetrainConstants.CANBusName);
+      new TalonFX(ElevatorConstants.ELEVATOR_MOTOR_ID2, TunerConstants.kCANBus);
 
   public ElevatorIOTalonFX() {
     elevatorMotor1.getConfigurator().apply(getConfiguration(1));

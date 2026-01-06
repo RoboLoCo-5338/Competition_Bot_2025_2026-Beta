@@ -384,11 +384,12 @@ public class DriveCommands {
                 @Override
                 public void end(boolean interrupted) {
                   drive.runVelocity(new ChassisSpeeds(0, 0, 0));
-                  led.alignEndFlash(
-                          !(drive.autoXDriveController.atSetpoint()
-                              && drive.autoYDriveController.atSetpoint()
-                              && drive.autoTurnController.atSetpoint()))
-                      .schedule();
+                  CommandScheduler.getInstance()
+                      .schedule(
+                          led.alignEndFlash(
+                              !(drive.autoXDriveController.atSetpoint()
+                                  && drive.autoYDriveController.atSetpoint()
+                                  && drive.autoTurnController.atSetpoint())));
                 }
               }.onlyIf(
                   () ->

@@ -37,7 +37,7 @@ public class EndEffectorIOTalonFX extends EndEffectorIO {
   private final LaserCan LcEffector2;
 
   public final TalonFX endEffectorMotor =
-      new TalonFX(EndEffectorConstants.EFFECTORID, TunerConstants.DrivetrainConstants.CANBusName);
+      new TalonFX(EndEffectorConstants.EFFECTORID, TunerConstants.kCANBus);
   final VelocityVoltage endEffectorVelocityRequest = new VelocityVoltage(0.0);
   final VoltageOut endEffectorOpenLoop = new VoltageOut(0.0);
 

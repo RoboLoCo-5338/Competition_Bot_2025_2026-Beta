@@ -137,10 +137,10 @@ public class Robot extends LoggedRobot {
     DriveCommands.isFlipped = DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red;
     autonomousCommand = robotContainer.getAutonomousCommand();
 
-    robotContainer.stopMotors().schedule();
+    CommandScheduler.getInstance().schedule(robotContainer.stopMotors());
     // schedule the autonomous command (example)
     if (autonomousCommand != null) {
-      autonomousCommand.schedule();
+      CommandScheduler.getInstance().schedule(autonomousCommand);
     }
   }
 
